@@ -1,0 +1,181 @@
+---
+title: Animation with Framer Motion
+date: 2024-01-10
+excerpt: A comprehensive guide to creating smooth animations in React applications
+tags: [React, Animation, Framer Motion]
+---
+
+# Animation with Framer Motion
+
+Framer Motion is a production-ready motion library for React that makes creating smooth, complex animations simple and intuitive.
+
+## Why Framer Motion?
+
+### Simple API
+Framer Motion provides a declarative API that's easy to learn and use, even for developers new to animations.
+
+### Powerful Features
+Despite its simplicity, it can handle complex animations including:
+- Spring animations
+- Gesture animations
+- Layout animations
+- SVG path animations
+
+### Performance
+All animations are hardware-accelerated, ensuring smooth 60fps animations even on mobile devices.
+
+### TypeScript Support
+Full TypeScript support with comprehensive type definitions.
+
+## Getting Started
+
+Install Framer Motion:
+
+```bash
+npm install framer-motion
+```
+
+## Basic Usage
+
+The simplest animation using the `motion` component:
+
+```jsx
+import { motion } from 'framer-motion'
+
+function Component() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      Hello World
+    </motion.div>
+  )
+}
+```
+
+## Variants
+
+Variants allow you to define animation states that can be reused:
+
+```jsx
+const variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 }
+}
+
+function Component() {
+  return (
+    <motion.div
+      variants={variants}
+      initial="hidden"
+      animate="visible"
+    >
+      Content
+    </motion.div>
+  )
+}
+```
+
+## Gestures
+
+Framer Motion makes it easy to add interactive animations:
+
+```jsx
+<motion.button
+  whileHover={{ scale: 1.1 }}
+  whileTap={{ scale: 0.95 }}
+>
+  Click Me
+</motion.button>
+```
+
+## Advanced Techniques
+
+### Scroll-Triggered Animations
+
+Use the `useScroll` hook for scroll-based animations:
+
+```jsx
+import { useScroll, useTransform, motion } from 'framer-motion'
+
+function Component() {
+  const { scrollYProgress } = useScroll()
+  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1])
+
+  return (
+    <motion.div style={{ opacity }}>
+      Fades in on scroll
+    </motion.div>
+  )
+}
+```
+
+### Layout Animations
+
+Automatically animate layout changes:
+
+```jsx
+<motion.div layout>
+  Content that animates when layout changes
+</motion.div>
+```
+
+### Stagger Children
+
+Create staggered animations for lists:
+
+```jsx
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+}
+
+const item = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0 }
+}
+
+function List() {
+  return (
+    <motion.ul variants={container} initial="hidden" animate="show">
+      {items.map(item => (
+        <motion.li key={item} variants={item}>
+          {item}
+        </motion.li>
+      ))}
+    </motion.ul>
+  )
+}
+```
+
+## Performance Tips
+
+1. **Use transform and opacity**: These properties are hardware-accelerated
+2. **Avoid animating layout properties**: Width, height, etc. can cause reflows
+3. **Use `will-change` sparingly**: Only when necessary for complex animations
+4. **Reduce motion for accessibility**: Respect `prefers-reduced-motion`
+
+```jsx
+const shouldReduceMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches
+
+<motion.div
+  animate={shouldReduceMotion ? {} : { x: 100 }}
+>
+  Content
+</motion.div>
+```
+
+## Conclusion
+
+Framer Motion is an incredibly powerful library that makes creating beautiful animations in React simple and enjoyable. Whether you're building simple fade-ins or complex interactive experiences, Framer Motion provides the tools you need.
+
+Start with basic animations and gradually explore more advanced features as your needs grow. The key is to use animations purposefully to enhance user experience, not just for decoration.

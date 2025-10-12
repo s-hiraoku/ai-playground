@@ -1,0 +1,63 @@
+---
+title: Getting Started with Next.js 15
+date: 2024-01-15
+excerpt: Learn how to build modern web applications with the latest version of Next.js
+tags: [Next.js, React, Web Development]
+---
+
+# Getting Started with Next.js 15
+
+Next.js 15 brings exciting new features and improvements to the React framework that make building web applications faster and more enjoyable.
+
+## Key Features
+
+### App Router
+The new App Router provides a more intuitive way to build applications with improved performance and better developer experience.
+
+### Server Components
+Server Components allow you to render components on the server, reducing the amount of JavaScript sent to the client and improving initial page load times.
+
+### Improved TypeScript Support
+Enhanced type safety throughout your application with better TypeScript integration and inference.
+
+## Getting Started
+
+First, create a new Next.js application:
+
+```bash
+npx create-next-app@latest my-app
+cd my-app
+npm run dev
+```
+
+This will create a new Next.js project with all the necessary dependencies and configuration.
+
+## Project Structure
+
+Next.js 15 uses the `app` directory for routing:
+
+```
+app/
+├── layout.tsx
+├── page.tsx
+└── blog/
+    └── page.tsx
+```
+
+## Building Your First Page
+
+Create a new page by adding a file to the app directory:
+
+```tsx
+export default function HomePage() {
+  return (
+    <div>
+      <h1>Welcome to Next.js 15</h1>
+    </div>
+  )
+}
+```
+
+## Conclusion
+
+Next.js 15 is a powerful framework for building modern web applications. With its new features and improvements, it's easier than ever to create fast, scalable applications.
