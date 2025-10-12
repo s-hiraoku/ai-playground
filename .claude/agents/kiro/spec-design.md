@@ -16,8 +16,8 @@ color: blue
 
 This sub-agent was automatically converted from a custom slash command.
 
-- **Source**: `.claude/commands/kiro/spec-design.md`
-- **Conversion Date**: 2025-10-04 13:38:35
+- **Source**: `/Volumes/SSD/development/ai-playgorund/.claude/commands/kiro/spec-design.md`
+- **Conversion Date**: 2025-10-13 00:20:10
 - **Conversion Version**: 1.0
 - **Functionality**: 100% equivalent to the original slash command
 
